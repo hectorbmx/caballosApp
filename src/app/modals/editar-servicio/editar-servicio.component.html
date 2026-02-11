@@ -1,0 +1,30 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Editar servicio</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cerrar()">Cerrar</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- <p><b>ID:</b> {{ id }}</p> -->
+
+  <ion-item>
+    <ion-label position="stacked">Nombre</ion-label>
+    <ion-input [(ngModel)]="nombre"></ion-input>
+  </ion-item>
+
+  <ion-item>
+    <ion-label position="stacked">Costo</ion-label>
+    <ion-input type="number" [(ngModel)]="costo"></ion-input>
+  </ion-item>
+  <ion-footer>
+  <ion-toolbar>
+    <ion-button expand="block" color="primary" (click)="guardar()">
+      Guardar cambios
+    </ion-button>
+  </ion-toolbar>
+</ion-footer>
+
+</ion-content>

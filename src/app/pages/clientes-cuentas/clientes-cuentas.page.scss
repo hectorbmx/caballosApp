@@ -1,0 +1,268 @@
+$bg-dark: #0a0e1a;
+$card-bg: #1a1f2e;
+$text-primary: #ffffff;
+$text-secondary: #8b92a8;
+$text-muted: #6b7280;
+$accent-blue: #4d7cff;
+$accent-red: #ff4d6d;
+$accent-green: #10b981;
+
+// Header
+.header-glass {
+  --background: transparent;
+}
+
+.toolbar-glass {
+  --background: rgba(10, 14, 26, 0.95);
+  --border-width: 0;
+  --min-height: 56px;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 600;
+  color: $text-primary;
+  text-align: center;
+}
+
+ion-back-button {
+  --color: #{$text-primary};
+  --icon-font-size: 24px;
+}
+
+// Main Background
+.main-bg {
+  --background: #{$bg-dark};
+  --padding-bottom: 0;
+}
+
+// Summary Card
+.summary-card {
+  background: $card-bg;
+  border-radius: 16px;
+  margin: 16px 0 24px 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  
+  ion-card-content {
+    padding: 20px;
+  }
+}
+
+.summary-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.client-name {
+  font-size: 16px;
+  font-weight: 500;
+  color: $text-primary;
+  text-align: center;
+  width: 100%;
+  margin-bottom: 8px;
+  color:#ffffff;
+}
+
+.summary-top {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.saldo-pill {
+  background: $accent-red;
+  color: $text-primary;
+  padding: 10px 24px;
+  border-radius: 24px;
+  font-size: 20px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  
+  &.positivo {
+    background: $accent-green;
+  }
+  
+  &.negativo {
+    background: $accent-red;
+  }
+  
+  ion-spinner {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.summary-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  color: $text-muted;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.summary-hint {
+  color: $accent-red;
+  font-size: 13px;
+  text-align: center;
+  padding: 4px 0;
+}
+
+// Section Title
+.section-title {
+  color: $text-primary;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 24px 0 16px 0;
+  padding: 0 4px;
+  
+  .section-meta {
+    color: $text-secondary;
+    font-weight: 400;
+    font-size: 14px;
+  }
+}
+
+// Loading/Error States
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 40px 20px;
+  color: $text-secondary;
+  
+  ion-spinner {
+    width: 32px;
+    height: 32px;
+  }
+  
+  &.state-error {
+    color: $accent-red;
+  }
+}
+
+// Lista de Cuentas
+.list-transparent {
+  background: transparent;
+  padding: 0;
+}
+
+.cuenta-item {
+  --background: #{$card-bg};
+  --border-radius: 12px;
+  --padding-start: 0;
+  --padding-end: 0;
+  --inner-padding-end: 0;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  
+  ion-label {
+    margin: 0;
+  }
+}
+
+.cuenta-label {
+  padding: 16px;
+}
+
+.cuenta-row {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.cuenta-costo {
+  font-size: 22px;
+  font-weight: 700;
+  color: $text-primary;
+  min-width: 100px;
+  flex-shrink: 0;
+}
+
+.cuenta-dates {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.date-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  
+  &.muted {
+    opacity: 0.6;
+  }
+}
+
+.date-tag {
+  color: $text-secondary;
+  font-weight: 500;
+  min-width: 70px;
+}
+
+.date-val {
+  color: $text-primary;
+  font-weight: 400;
+}
+
+// Footer fijo
+.footer-fixed {
+  background: transparent;
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.footer-toolbar {
+  --background: #{$bg-dark};
+  --border-width: 0;
+  --padding-top: 12px;
+  --padding-bottom: 12px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  padding: 12px 16px;
+}
+
+.btn-agregar {
+  --background: #{$accent-blue};
+  --background-hover: #{darken($accent-blue, 5%)};
+  --background-activated: #{darken($accent-blue, 10%)};
+  --border-radius: 12px;
+  --box-shadow: none;
+  height: 52px;
+  font-weight: 600;
+  font-size: 15px;
+  text-transform: none;
+  margin: 0;
+  
+  ion-icon {
+    font-size: 22px;
+  }
+}
+
+// Espaciador para que el contenido no quede debajo del botón
+.footer-spacer {
+  height: 80px;
+}
+
+// Ionic overrides
+ion-content {
+  --padding-top: 8px;
+  --padding-start: 16px;
+  --padding-end: 16px;
+}
+
+ion-list {
+  background: transparent;
+}
+
+ion-item {
+  --background: transparent;
+  --color: #{$text-primary};
+}

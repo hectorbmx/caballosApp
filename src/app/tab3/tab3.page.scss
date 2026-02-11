@@ -1,0 +1,318 @@
+// ============================================
+// 📄 tab3.page.scss  (SERVICIOS)
+// ============================================
+
+// Variables
+$bg-dark: #000000;
+$bg-card: #1a1a1a;
+$border-color: #2a2a2a;
+$text-primary: #ffffff;
+$text-secondary: #888888;
+$text-tertiary: #555555;
+$accent-blue: #4A90E2;
+
+// ============================================
+// 📱 HEADER
+// ============================================
+ion-header {
+  ion-toolbar {
+    --background: linear-gradient(135deg, #{$bg-dark} 0%, #1a1a2e 100%);
+    --color: #{$text-primary};
+    --border-width: 0;
+
+    ion-title {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+  }
+}
+
+// ============================================
+// 📄 CONTENIDO
+// ============================================
+ion-content {
+  --background: #{$bg-dark};
+}
+
+.content-spacer {
+  height: 16px;
+  background: $bg-dark;
+}
+
+// ============================================
+// 🔍 BUSCADOR
+// ============================================
+.search-container {
+  position: relative;
+  padding: 0 16px 16px 16px;
+}
+
+.custom-searchbar {
+  --background: #{$bg-card};
+  --border-radius: 16px;
+  --box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  --color: #{$text-primary};
+  --placeholder-color: #{$text-secondary};
+  --icon-color: #{$accent-blue};
+  --clear-button-color: #{$text-secondary};
+
+  padding: 0;
+
+  &::part(native) {
+    border: 1px solid $border-color;
+    transition: all 0.3s ease;
+  }
+
+  &.searchbar-has-focus::part(native) {
+    border-color: $accent-blue;
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+  }
+}
+
+.search-spinner {
+  position: absolute;
+  right: 32px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: $accent-blue;
+  z-index: 10;
+}
+
+// ============================================
+// 📊 HEADER DE RESULTADOS
+// ============================================
+.results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 20px 12px 20px;
+  font-size: 12px;
+  color: $text-tertiary;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.results-count {
+  color: $text-secondary;
+  font-weight: 600;
+}
+
+.results-page {
+  color: $text-tertiary;
+}
+
+// ============================================
+// 📋 LISTA DE SERVICIOS
+// ============================================
+.servicios-list {
+  background: transparent;
+  padding: 0 16px;
+  margin-bottom: 20px;
+
+  ion-item {
+    --background: #{$bg-card};
+    --border-color: #{$border-color};
+    --padding-start: 16px;
+    --padding-end: 16px;
+    --inner-padding-end: 16px;
+    --min-height: 72px;
+
+    margin-bottom: 12px;
+    border-radius: 16px;
+    border: 1px solid $border-color;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.1) 50%,
+        transparent 100%
+      );
+    }
+
+    &:hover,
+    &:active {
+      --background: #{lighten($bg-card, 3%)};
+      transform: translateX(4px);
+      box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.3),
+        0 0 0 1px rgba(74, 144, 226, 0.2);
+    }
+
+    ion-label {
+      margin: 8px 0;
+
+      h2 {
+        font-size: 17px;
+        font-weight: 600;
+        color: $text-primary;
+        margin-bottom: 6px;
+        letter-spacing: 0.3px;
+      }
+
+      p {
+        font-size: 13px;
+        color: $text-secondary;
+        margin: 2px 0;
+
+        &.servicio-id {
+          font-size: 12px;
+          color: $text-tertiary;
+          letter-spacing: 0.5px;
+          text-transform: uppercase;
+          margin-top: 4px;
+        }
+      }
+    }
+  }
+}
+
+.servicio-icon {
+  font-size: 26px;
+  color: $accent-blue;
+  margin-right: 4px;
+}
+
+// ============================================
+// ⏳ LOADING
+// ============================================
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+
+  ion-spinner {
+    width: 48px;
+    height: 48px;
+    color: $accent-blue;
+    margin-bottom: 16px;
+  }
+
+  p {
+    font-size: 14px;
+    color: $text-secondary;
+    margin: 0;
+  }
+}
+
+// ============================================
+// 📭 ESTADO VACÍO
+// ============================================
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 40px;
+  text-align: center;
+
+  ion-icon {
+    font-size: 80px;
+    color: $text-tertiary;
+    margin-bottom: 24px;
+    opacity: 0.5;
+  }
+
+  h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: $text-secondary;
+    margin: 0 0 12px 0;
+  }
+
+  p {
+    font-size: 14px;
+    color: $text-tertiary;
+    margin: 0;
+  }
+}
+
+// ============================================
+// 🔄 REFRESHER
+// ============================================
+ion-refresher {
+  ion-refresher-content {
+    --color: #{$accent-blue};
+  }
+}
+
+// ============================================
+// 🎭 ANIMACIONES
+// ============================================
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+ion-item {
+  animation: fadeIn 0.3s ease-out;
+}
+
+// ============================================
+// 📱 RESPONSIVE
+// ============================================
+@media (max-width: 576px) {
+  .search-container {
+    padding: 0 12px 12px 12px;
+  }
+
+  .servicios-list {
+    padding: 0 12px;
+
+    ion-item {
+      --min-height: 68px;
+      margin-bottom: 10px;
+      border-radius: 14px;
+    }
+    ion-item.inactivo{
+      opacity: 0.6;
+    }
+  }
+
+  .results-header {
+    padding: 8px 16px 12px 16px;
+    font-size: 11px;
+  }
+.badge-inactivo {
+  margin-left: 8px;
+  font-size: 11px;
+  color:#ffffff;
+  background-color: #dc2626;
+}
+
+}
+.servicio-sliding {
+  border-radius: 16px;
+  overflow: hidden;
+}
+/* Quita bordes raros y alinea alto */
+.servicio-sliding ion-item-options {
+  padding: 6px 6px 6px 0; /* arriba, derecha, abajo, izquierda */
+}
+/* Opción del lado derecho con esquinas redondas */
+.servicio-sliding .opt-round {
+  border-top-right-radius: 16px;
+  border-bottom-right-radius: 16px;
+  overflow: hidden;
+}
+
+/* A veces el option tiene un “inner” que también necesita radio */
+.servicio-sliding ion-item-option,
+.servicio-sliding ion-item-option::part(native) {
+  height: 100%;
+  border-top-right-radius: 16px;
+  border-bottom-right-radius: 16px;
+}

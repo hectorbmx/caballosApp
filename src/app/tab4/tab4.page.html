@@ -1,0 +1,24 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Cerrar Sesión</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding ion-text-center">
+  
+  <div class="logout-container">
+    <ion-icon name="log-out-outline" size="large" color="danger"></ion-icon>
+    
+    <h2>¿Estás seguro que deseas salir?</h2>
+    
+    <ion-button expand="block" color="danger" (click)="onLogout()">
+      <ion-icon name="log-out-outline" slot="start"></ion-icon>
+      Cerrar Sesión
+    </ion-button>
+    
+    <ion-button expand="block" fill="outline" routerLink="/tabs/tab1">
+      Cancelar
+    </ion-button>
+  </div>
+
+</ion-content>

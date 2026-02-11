@@ -1,0 +1,48 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/tab1"></ion-back-button>
+    </ion-buttons>
+
+    <ion-title>Pagos · {{ clienteNombre }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="pagos-content">
+
+  <ion-refresher slot="fixed" (ionRefresh)="refrescar($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="wrap">
+
+    <div class="section-title">Historial de pagos</div>
+
+    <div *ngIf="pagos.length === 0 && !loading" class="empty">
+      Sin pagos registrados.
+    </div>
+
+    <div *ngFor="let p of pagos" class="pago-card">
+      <div class="pago-card__top">
+        <div class="pago-card__amount">
+          $ {{ toNumber(p.cantidad) | number:'1.2-2' }}
+        </div>
+        <div class="pago-card__date">
+          {{ p.fecha_registro }}
+        </div>
+      </div>
+
+      <div class="pago-card__meta">
+        <span>ID: {{ p.id }}</span>
+        <span class="dot">•</span>
+        <span>ClienteID: {{ p.ClienteID }}</span>
+      </div>
+
+      <div class="pago-card__notes" *ngIf="p.notas">
+        {{ p.notas }}
+      </div>
+    </div>
+
+  </div>
+
+</ion-content>

@@ -1,17 +1,135 @@
-<ion-header [translucent]="true">
+<ion-header>
   <ion-toolbar>
-    <ion-title>
-      Tab 2
-    </ion-title>
+    <ion-title>Caballos</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 2</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
+  <!-- Refresher -->
+  <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
 
-  <app-explore-container name="Tab 2 page"></app-explore-container>
+  <div class="content-spacer"></div>
+
+  <!-- Buscador -->
+  <div class="search-container">
+    <ion-searchbar
+      [(ngModel)]="searchQuery"
+      (ionInput)="onSearch($event)"
+      (ionClear)="onClearSearch()"
+      placeholder="Buscar por nombre, color o raza..."
+      [debounce]="500"
+      animated="true"
+      class="custom-searchbar">
+    </ion-searchbar>
+    
+    <ion-spinner *ngIf="isSearching" name="crescent" class="search-spinner"></ion-spinner>
+  </div>
+<div class="content-spacer"></div>
+<!-- Botón: Nuevo caballo -->
+<div class="actions-row">
+  <ion-button expand="block" color="primary" (click)="irNuevoCaballo()">
+    <ion-icon slot="start" name="add-circle-outline"></ion-icon>
+    Nuevo caballo
+  </ion-button>
+</div>
+
+  <!-- Contador de resultados -->
+  <div class="results-header" *ngIf="!isLoading || caballos.length > 0">
+    <span class="results-count">
+      {{ caballos.length }} de {{ total }} caballos
+    </span>
+    <span class="results-page" *ngIf="totalPages > 1">
+      Página {{ currentPage }} de {{ totalPages }}
+    </span>
+  </div>
+
+  <!-- Lista de caballos -->
+<!-- Lista de caballos -->
+<ion-list class="caballos-list">
+
+  <ion-item-sliding class="servicio-sliding"
+    *ngFor="let caballo of caballos; trackBy: trackByCaballoId"
+    #slidingItem
+  >
+
+    <ion-item class="servicio-item"
+      (click)="verDetalleCaballo(caballo)"
+      button
+      [class.inactivo]="caballo.estatus === 2"
+    >
+      <ion-icon slot="start" name="paw-outline" class="caballo-icon"></ion-icon>
+
+      <ion-label>
+        <h2>
+          {{ caballo.Nombre || ('Caballo #' + caballo.CaballoID) }}
+          <ion-badge *ngIf="caballo.estatus === 2" class="badge-inactivo">Inactivo</ion-badge>
+        </h2>
+
+        <p *ngIf="caballo.Raza || caballo.Color">
+          <span *ngIf="caballo.Raza">{{ caballo.Raza }}</span>
+          <span *ngIf="caballo.Raza && caballo.Color"> • </span>
+          <span *ngIf="caballo.Color">{{ caballo.Color }}</span>
+        </p>
+
+        <p class="caballo-id">
+          Cliente: {{ caballo.cliente_nombre }} {{ caballo.cliente_apellido }}
+        </p>
+      </ion-label>
+    </ion-item>
+
+    <!-- Acciones al deslizar -->
+    <ion-item-options side="end" class="servicio-options">
+
+      <!-- Si está activo => permitir inactivar -->
+      <ion-item-option class="opt-round opt-activar"
+        *ngIf="caballo.estatus === 1"
+        color="warning"
+        (click)="cambiarEstatusCaballo(caballo, 2, slidingItem)"
+      >
+        Inactivar
+      </ion-item-option>
+
+      <!-- Si está inactivo => permitir activar -->
+      <ion-item-option
+        *ngIf="caballo.estatus === 2"
+        color="success"
+        (click)="cambiarEstatusCaballo(caballo, 1, slidingItem)"
+      >
+        Activar
+      </ion-item-option>
+
+    </ion-item-options>
+
+  </ion-item-sliding>
+
+</ion-list>
+
+
+  <!-- Loading inicial -->
+  <div class="loading-container" *ngIf="isLoading && caballos.length === 0">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Cargando caballos...</p>
+  </div>
+
+  <!-- Estado vacío -->
+  <div class="empty-state" *ngIf="!isLoading && caballos.length === 0">
+    <ion-icon name="paw-outline"></ion-icon>
+    <h3>No se encontraron caballos</h3>
+    <p *ngIf="searchQuery">Intenta con otro término de búsqueda</p>
+    <p *ngIf="!searchQuery">No hay caballos registrados</p>
+  </div>
+
+  <!-- Infinite Scroll -->
+  <ion-infinite-scroll 
+    threshold="100px" 
+    (ionInfinite)="loadMore($event)"
+    *ngIf="currentPage < totalPages">
+    <ion-infinite-scroll-content
+      loadingSpinner="crescent"
+      loadingText="Cargando más caballos...">
+    </ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+
 </ion-content>

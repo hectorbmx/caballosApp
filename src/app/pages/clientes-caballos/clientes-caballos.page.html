@@ -1,0 +1,101 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/tab1"></ion-back-button>
+    </ion-buttons>
+
+    <ion-title>{{ clienteNombre }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="clientes-caballos-content">
+
+  <!-- =========================
+       BLOQUE FIJO (NO SCROLL)
+       ========================= -->
+  <div slot="fixed" class="sticky-account">
+    <!-- Card contable (mock por ahora) -->
+<div class="account-card" (click)="irPagosCliente()">
+  <div class="account-card__top">
+    <div class="account-card__title">Resumen de cuenta</div>
+
+    <div class="account-card__chip" *ngIf="cuentaLoading">Cargando</div>
+    <div class="account-card__chip" *ngIf="!cuentaLoading">Cuenta</div>
+  </div>
+
+<div
+  class="account-card__amount"
+  [ngClass]="{
+    'saldo-negativo': saldo < 0,
+    'saldo-positivo': saldo > 0,
+    'saldo-cero': saldo === 0
+  }"
+>
+  $ {{ saldo | number:'1.2-2' }}
+</div>
+
+
+  <div class="account-card__meta">
+    <span>Deuda global del cliente</span>
+
+    <ng-container *ngIf="ultimoPago">
+      <span class="dot">•</span>
+      <span>Último pago: {{ ultimoPago }}</span>
+    </ng-container>
+  </div>
+</div>
+
+
+    <!-- Botón Abonar (visible y fijo) -->
+    <ion-button expand="block" class="btn-abonar" (click)="abrirModalAbonar()">
+      Abonar
+    </ion-button>
+  </div>
+
+  <!-- Espacio para que la lista no quede debajo del bloque fijo -->
+  <div class="sticky-spacer"></div>
+
+  <!-- =========================
+       LISTA DE CABALLOS (SCROLL)
+       ========================= -->
+  <ion-list>
+    <ion-item *ngFor="let caballo of caballos"
+              button
+              detail="true"
+              (click)="verDetalleCaballo(caballo)">
+
+      <ion-checkbox
+        *ngIf="caballo.estatus === 1"
+        slot="start"
+        (click)="$event.stopPropagation()"
+        (ionChange)="toggleCaballo(caballo, $event.detail.checked)">
+      </ion-checkbox>
+
+      <ion-label>
+        <div class="caballo-title">
+          {{ caballo.Nombre || ('Caballo #' + caballo.CaballoID) }}
+        </div>
+
+        <div class="caballo-meta">
+          <span>ID: {{ caballo.CaballoID }}</span>
+
+          <span *ngIf="caballo.estatus !== 1" class="caballo-inactivo">
+            Inactivo, No puedes asignarle servicios
+          </span>
+        </div>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+    <ion-button
+      expand="block"
+      [disabled]="caballosSeleccionados.length === 0"
+      (click)="irAsignarServicios()">
+      Asignar servicios ({{ caballosSeleccionados.length }})
+    </ion-button>
+  </ion-toolbar>
+</ion-footer>

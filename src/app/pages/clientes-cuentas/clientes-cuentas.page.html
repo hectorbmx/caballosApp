@@ -1,0 +1,110 @@
+<!-- HTML actualizado -->
+<ion-header class="ion-no-border header-glass" translucent="true">
+  <ion-toolbar class="toolbar-glass">
+    <ion-buttons slot="start">
+      <ion-back-button
+        defaultHref="/tabs/tab1"
+        icon="chevron-back"
+        text=""
+      ></ion-back-button>
+    </ion-buttons>
+
+    <ion-title class="title">Cuentas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="main-bg ion-padding">
+
+  <!-- Card resumen saldo -->
+  <ion-card class="summary-card">
+    <ion-card-content class="summary-content">
+
+      <!-- Nombre del cliente -->
+      <div class="client-name">{{ clienteNombre }}</div>
+
+      <!-- Saldo -->
+      <div class="summary-top">
+        <div class="saldo-pill" [ngClass]="saldoClass">
+          <ng-container *ngIf="!loadingSaldo; else saldoLoadingTpl">
+            $ {{ (saldo < 0 ? -saldo : saldo) | number:'1.0-0' }}
+          </ng-container>
+          <ng-template #saldoLoadingTpl>
+            <ion-spinner name="crescent"></ion-spinner>
+          </ng-template>
+        </div>
+      </div>
+
+      <div class="summary-label">SALDO</div>
+
+      <div class="summary-hint" *ngIf="errorSaldo">
+        {{ errorSaldo }}
+      </div>
+
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Lista de cuentas -->
+  <div class="section-title">
+    Historial
+    <span class="section-meta" *ngIf="!loadingCuentas && !errorCuentas">
+      · {{ cuentas.length }} registros
+    </span>
+  </div>
+
+  <div class="state" *ngIf="loadingCuentas">
+    <ion-spinner name="crescent"></ion-spinner>
+    <span>Cargando cuentas...</span>
+  </div>
+
+  <div class="state state-error" *ngIf="!loadingCuentas && errorCuentas">
+    {{ errorCuentas }}
+  </div>
+
+  <ion-list class="list-transparent" *ngIf="!loadingCuentas && !errorCuentas">
+    <ion-item class="cuenta-item" lines="none" *ngFor="let x of cuentas">
+
+      <ion-label class="cuenta-label">
+        <div class="cuenta-row">
+          <div class="cuenta-costo">
+            $ {{ (x.Costo || 0) | number:'1.0-0' }}
+          </div>
+
+          <div class="cuenta-dates">
+            <div class="date-line">
+              <span class="date-tag">Desde</span>
+              <span class="date-val">{{ x.fechaInicio }}</span>
+            </div>
+
+            <div class="date-line">
+              <span class="date-tag">Hasta</span>
+              <span class="date-val">{{ x.fechaFin }}</span>
+            </div>
+
+            <div class="date-line muted">
+              <span class="date-tag">Registro</span>
+              <span class="date-val">{{ x.fechaCreacion }}</span>
+            </div>
+          </div>
+        </div>
+      </ion-label>
+
+    </ion-item>
+  </ion-list>
+
+  <!-- Espaciador para el botón fijo -->
+  <div class="footer-spacer"></div>
+
+</ion-content>
+
+<!-- Footer fijo con botón -->
+<ion-footer class="ion-no-border footer-fixed">
+  <ion-toolbar class="footer-toolbar">
+    <ion-button 
+      class="btn-agregar" 
+      expand="block" 
+      (click)="onAgregarCuenta()">
+      <ion-icon name="add-circle-outline" slot="start"></ion-icon>
+      Agregar cuenta
+    </ion-button>
+  </ion-toolbar>
+</ion-footer>

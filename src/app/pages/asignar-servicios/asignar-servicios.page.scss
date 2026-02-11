@@ -1,0 +1,567 @@
+
+
+:host {
+  --page-bg: #0b0b0d;
+  --toolbar-bg: #0f0f12;
+
+  --card-bg: #151518;
+  --card-bg-2: #1c1c20;
+
+  --text: #f5f5f7;
+  --muted: rgba(245, 245, 247, 0.65);
+
+  --radius-card: 16px;
+  --radius-inner: 14px;
+
+  --border-soft: rgba(255, 255, 255, 0.06);
+  --border-soft-2: rgba(255, 255, 255, 0.05);
+
+  --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+// ============================================
+// 🎨 VARIABLES DE DISEÑO
+// ============================================
+$bg-dark: #000000;
+$bg-card: #1a1a1a;
+$bg-item: #0f0f0f;
+$bg-chip: #1a1a2e;
+$border-color: #2a2a2a;
+$text-primary: #ffffff;
+$text-secondary: #888888;
+$text-tertiary: #555555;
+$accent-blue: #4A90E2;
+$accent-purple: #7B68EE;
+$accent-green: #4CAF50;
+$accent-red: #ff6b6b;
+
+// ============================================
+// 📱 HEADER
+// ============================================
+ion-header {
+  ion-toolbar {
+    --background: linear-gradient(135deg, #{$bg-dark} 0%, #1a1a2e 100%);
+    --color: #{$text-primary};
+    --border-width: 0;
+    
+    ion-title {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    
+    ion-back-button {
+      --color: #{$text-primary};
+      font-weight: 500;
+    }
+  }
+}
+
+// ============================================
+// 📄 CONTENIDO
+// ============================================
+ion-content {
+  --background: #{$bg-dark};
+}
+
+.content-spacer {
+  height: 16px;
+  background: $bg-dark;
+}
+
+// ============================================
+// 📦 CONTENEDORES DE SECCIÓN
+// ============================================
+.section-container {
+  margin: 0 16px 24px 16px;
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding: 0 4px;
+}
+
+.section-title {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: $text-secondary;
+  margin: 0;
+}
+
+.section-badge {
+  --background: linear-gradient(135deg, #{$accent-blue} 0%, #{$accent-purple} 100%);
+  --color: #{$text-primary};
+  --padding-start: 12px;
+  --padding-end: 12px;
+  font-weight: 700;
+  font-size: 13px;
+  border-radius: 12px;
+  height: 24px;
+}
+
+.badge-accent {
+  --background: linear-gradient(135deg, #{$accent-green} 0%, #{darken($accent-green, 10%)} 100%);
+}
+
+// ============================================
+// 🐴 CHIPS DE CABALLOS
+// ============================================
+.horses-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.horse-chip {
+  background: linear-gradient(135deg, $bg-chip 0%, lighten($bg-chip, 3%) 100%);
+  border: 1px solid $border-color;
+  border-radius: 16px;
+  padding: 12px 16px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  
+  // Borde superior brillante
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, $accent-blue 0%, $accent-purple 100%);
+  }
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(74, 144, 226, 0.2);
+  }
+}
+
+.chip-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.chip-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: $text-primary;
+  letter-spacing: 0.3px;
+}
+
+.chip-id {
+  font-size: 12px;
+  color: $text-tertiary;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+// ============================================
+// 🔍 BUSCADOR
+// ============================================
+.search-container {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.custom-searchbar {
+  --background: #{$bg-card};
+  --border-radius: 16px;
+  --box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  --color: #{$text-primary};
+  --placeholder-color: #{$text-secondary};
+  --icon-color: #{$accent-blue};
+  --clear-button-color: #{$text-secondary};
+  
+  padding: 0;
+  
+  &::part(native) {
+    border: 1px solid $border-color;
+    transition: all 0.3s ease;
+  }
+  
+  &.searchbar-has-focus::part(native) {
+    border-color: $accent-blue;
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+  }
+}
+
+.search-spinner {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: $accent-blue;
+  z-index: 10;
+}
+
+// ============================================
+// 📋 RESULTADOS DE BÚSQUEDA
+// ============================================
+.search-results {
+  animation: slideDown 0.3s ease-out;
+}
+
+.results-header {
+  padding: 8px 12px;
+  font-size: 12px;
+  color: $text-tertiary;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.results-list {
+  background: transparent;
+  padding: 0;
+  
+  ion-item {
+    --background: #{$bg-card};
+    --border-color: #{$border-color};
+    --padding-start: 16px;
+    --padding-end: 16px;
+    --min-height: 64px;
+    
+    margin-bottom: 8px;
+    border-radius: 14px;
+    border: 1px solid $border-color;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    
+    &:hover:not(.item-disabled) {
+      --background: #{lighten($bg-card, 3%)};
+      transform: translateX(4px);
+      box-shadow: 0 4px 16px rgba(74, 144, 226, 0.15);
+    }
+    
+    &.item-disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    
+    ion-label {
+      h2 {
+        font-size: 16px;
+        font-weight: 600;
+        color: $text-primary;
+        margin-bottom: 4px;
+      }
+      
+      p {
+        font-size: 12px;
+        color: $text-tertiary;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+    }
+    
+    ion-icon {
+      font-size: 24px;
+      color: $accent-blue;
+      transition: all 0.3s ease;
+      
+      &.icon-added {
+        color: $accent-green;
+      }
+    }
+  }
+}
+
+// ============================================
+// 📋 LISTA DE ASIGNADOS
+// ============================================
+.assigned-list {
+  background: transparent;
+  padding: 0;
+  
+  ion-item {
+    --background: #{$bg-card};
+    --border-color: rgba(76, 175, 80, 0.3);
+    --padding-start: 16px;
+    --padding-end: 8px;
+    --min-height: 64px;
+    
+    margin-bottom: 10px;
+    border-radius: 14px;
+    border: 1px solid rgba(76, 175, 80, 0.3);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    
+    // Borde izquierdo de acento
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: linear-gradient(180deg, $accent-green 0%, darken($accent-green, 10%) 100%);
+    }
+    
+    ion-label {
+      h2 {
+        font-size: 16px;
+        font-weight: 600;
+        color: $text-primary;
+        margin-bottom: 4px;
+      }
+      
+      p {
+        font-size: 12px;
+        color: $text-tertiary;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+    }
+    
+    ion-button {
+      --padding-start: 8px;
+      --padding-end: 8px;
+      margin: 0;
+      
+      ion-icon {
+        font-size: 20px;
+      }
+    }
+  }
+}
+
+// ============================================
+// 💰 RESUMEN DE COSTOS
+// ============================================
+.cost-summary {
+  margin-top: 20px;
+  padding: 20px;
+  background: linear-gradient(135deg, rgba(76, 175, 80, 0.1) 0%, rgba(76, 175, 80, 0.05) 100%);
+  border-radius: 16px;
+  border: 1px solid rgba(76, 175, 80, 0.2);
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  
+  &:not(:last-child) {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  
+  &.multiplier-row {
+    padding: 6px 0;
+    
+    .summary-label {
+      font-size: 13px;
+      color: $text-tertiary;
+    }
+  }
+  
+  &.total-row {
+    margin-top: 8px;
+    padding-top: 16px;
+    border-top: 2px solid rgba(76, 175, 80, 0.3);
+  }
+}
+
+.summary-label {
+  font-size: 14px;
+  color: $text-secondary;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+}
+
+.summary-value {
+  font-size: 16px;
+  font-weight: 600;
+  color: $text-primary;
+  font-family: 'Courier New', monospace;
+  
+  &.total-value {
+    font-size: 22px;
+    font-weight: 700;
+    color: $accent-green;
+    text-shadow: 0 0 10px rgba(76, 175, 80, 0.3);
+  }
+}
+
+// ============================================
+// 🔍 ESTADO VACÍO DE BÚSQUEDA
+// ============================================
+.empty-search {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+  animation: fadeIn 0.5s ease-out;
+  
+  ion-icon {
+    font-size: 64px;
+    color: $text-tertiary;
+    margin-bottom: 16px;
+    opacity: 0.5;
+  }
+  
+  p {
+    font-size: 14px;
+    color: $text-secondary;
+    margin: 0;
+  }
+}
+
+// ============================================
+// 📍 FOOTER CON BOTÓN DE GUARDADO
+// ============================================
+ion-footer {
+  ion-toolbar {
+    --background: linear-gradient(180deg, transparent 0%, #{$bg-dark} 20%);
+    --border-width: 0;
+    --padding-top: 8px;
+    --padding-bottom: 8px;
+    
+    &::before {
+      content: '';
+      position: absolute;
+      top: -30px;
+      left: 0;
+      right: 0;
+      height: 30px;
+      background: linear-gradient(180deg, transparent 0%, #{$bg-dark} 100%);
+      pointer-events: none;
+    }
+  }
+}
+
+.save-button {
+  --background: linear-gradient(135deg, #{$accent-green} 0%, #{darken($accent-green, 10%)} 100%);
+  --background-hover: linear-gradient(135deg, #{lighten($accent-green, 5%)} 0%, #{$accent-green} 100%);
+  --background-activated: linear-gradient(135deg, #{darken($accent-green, 5%)} 0%, #{darken($accent-green, 15%)} 100%);
+  --border-radius: 16px;
+  --box-shadow: 0 8px 24px rgba(76, 175, 80, 0.4);
+  
+  margin: 12px 16px;
+  height: 54px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-2px);
+    --box-shadow: 0 12px 32px rgba(76, 175, 80, 0.5);
+  }
+  
+  &:active {
+    transform: translateY(0);
+  }
+  
+  ion-icon {
+    font-size: 24px;
+  }
+}
+
+// ============================================
+// 🎭 ANIMACIONES
+// ============================================
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// ============================================
+// 📱 RESPONSIVE
+// ============================================
+@media (max-width: 576px) {
+  .section-container {
+    margin: 0 12px 20px 12px;
+  }
+  
+  .horse-chip {
+    padding: 10px 14px;
+  }
+  
+  .chip-name {
+    font-size: 14px;
+  }
+  
+  .results-list ion-item,
+  .assigned-list ion-item {
+    --min-height: 60px;
+    margin-bottom: 8px;
+  }
+  
+  .save-button {
+    height: 50px;
+    font-size: 15px;
+  }
+}
+
+.custom-loading {
+  --background: rgba(20, 20, 20, 0.9);
+  --spinner-color: #4ade80; // verde suave (puedes cambiarlo)
+  color: #ffffff;
+}
+
+.custom-loading .loading-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.custom-loading .loading-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.custom-loading .loading-subtitle {
+  font-size: 13px;
+  color: #a3a3a3;
+}
+
+.custom-loading .loading-subtitle strong {
+  color: #ffffff;
+  font-size: 14px;
+}
+ion-datetime-button::part(native) {
+  color: #ffffff; // o el color que uses para texto principal
+}
+
+ion-datetime-button::part(native)::after {
+  color: #ffffff;
+}

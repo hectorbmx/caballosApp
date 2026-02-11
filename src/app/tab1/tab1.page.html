@@ -1,17 +1,112 @@
-<ion-header [translucent]="true">
+<ion-header class="ion-no-border">
   <ion-toolbar>
-    <ion-title>
-      Tab 1
-    </ion-title>
+    <ion-title>Clientes</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Tab 1</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <!-- Search Section -->
+  <div class="search-section">
+    <ion-searchbar
+      placeholder="Buscar cliente..."
+      class="modern-searchbar"
+      [(ngModel)]="searchText"
+      (ionInput)="onSearch($event)"
+      (ionClear)="onClearSearch()"
+      debounce="300"
+      search-icon="search-outline"
+      clear-icon="close-circle">
+    </ion-searchbar>
 
-  <app-explore-container name="Tab 1 page"></app-explore-container>
+    <!-- Stats compact -->
+    <div class="stats-compact">
+      
+      <span class="stat-text">
+        {{ clientes.length }} DE {{ totalClientes }} CLIENTES
+      </span>
+      <span class="stat-text" *ngIf="totalPages > 1">
+        PÁGINA {{ currentPage }} DE {{ totalPages }}
+      </span>
+    </div>
+  </div>
+
+  <!-- Lista de clientes -->
+<div class="clientes-container">
+  <ion-item-sliding *ngFor="let c of clientes" class="servicio-sliding">
+    <!-- Contenido del item -->
+    <ion-item lines="none" class="cliente-item">
+      <div class="cliente-card" (click)="abrirCaballos(c)">
+        
+        <!-- Avatar con inicial -->
+        <div class="cliente-avatar">
+          <span>{{ getInitials(c.Nombre, c.AP) }}</span>
+        </div>
+
+        <!-- Info del cliente -->
+        <div class="cliente-info">
+          <h3 class="cliente-nombre">
+            {{ c.Nombre }} {{ c.AP }} {{ c.AM }}
+          </h3>
+          <p class="cliente-correo">
+            <ion-icon name="list-circle-outline"></ion-icon>
+            Caballos : {{ c.caballos_count || 'Sin caballos' }}
+          </p>
+        </div>
+
+        <!-- Badge de saldo -->
+        <div
+          class="saldo-badge"
+          [ngClass]="{
+            'saldo-deuda': c.saldo > 0,
+            'saldo-favor': c.saldo < 0,
+            'saldo-cero': c.saldo === 0
+          }"
+        >
+          <ng-container *ngIf="c.saldo !== 0; else ceroTpl">
+            $ {{ (c.saldo < 0 ? -c.saldo : c.saldo) | number:'1.0-0' }}
+          </ng-container>
+          <ng-template #ceroTpl>
+            $ 0
+          </ng-template>
+        </div>
+
+        <!-- Chevron -->
+        <ion-icon name="chevron-forward" class="chevron-icon"></ion-icon>
+      </div>
+    </ion-item>
+
+    <!-- Opciones de slide -->
+    <ion-item-options side="end">
+      <!-- <ion-item-option color="primary" (click)="verCuentas(c)"> -->
+      <ion-item-option color="primary" (click)="verCuentas(c); $event.stopPropagation()">
+
+        <ion-icon slot="icon-only" name="wallet-outline"></ion-icon>
+        <!-- <span>Cuentas</span> -->
+      </ion-item-option>
+    </ion-item-options>
+  </ion-item-sliding>
+</div>
+
+<!-- Empty State -->
+<div class="empty-state" *ngIf="clientes.length === 0 && searchText.length > 0">
+  <div class="empty-icon">
+    <ion-icon name="search-outline"></ion-icon>
+  </div>
+  <h3 class="empty-title">No se encontraron clientes</h3>
+  <p class="empty-text">Intenta con otro término de búsqueda</p>
+</div>
+
+  <!-- Infinite Scroll -->
+  <ion-infinite-scroll
+    threshold="100px"
+    (ionInfinite)="loadMore($event)"
+    *ngIf="currentPage < totalPages">
+    <ion-infinite-scroll-content 
+      loadingSpinner="crescent"
+      loadingText="Cargando más clientes...">
+    </ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+
+  <!-- Espaciado final -->
+  <div class="bottom-spacer"></div>
 </ion-content>

@@ -1,0 +1,185 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button
+        [defaultHref]="clienteId ? ('/clientes-caballos/' + clienteId) : '/tabs/tab1'">
+      </ion-back-button>
+    </ion-buttons>
+    <ion-title>Asignar servicios</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="content-spacer"></div>
+
+  <!-- =========================
+       SECCIÓN: Fecha del servicio
+       ========================= -->
+  <div class="section-container">
+    <div class="section-header">
+      <h2 class="section-title">Fecha del servicio</h2>
+    </div>
+
+    <ion-item class="date-item" lines="none">
+      <ion-label>Selecciona la fecha</ion-label>
+      <ion-datetime-button datetime="fechaServicioPicker"></ion-datetime-button>
+    </ion-item>
+  </div>
+
+  <!-- Modal con el picker (recomendado fuera del contenedor visual) -->
+  <ion-modal [keepContentsMounted]="true">
+    <ng-template>
+      <ion-datetime
+        id="fechaServicioPicker"
+        name="fechaServicio"
+        presentation="date"
+        [(ngModel)]="fechaServicio"
+        [ngModelOptions]="{ standalone: true }">
+      </ion-datetime>
+    </ng-template>
+  </ion-modal>
+
+  <!-- =========================
+       SECCIÓN: Caballos seleccionados
+       ========================= -->
+  <div class="section-container">
+    <div class="section-header">
+      <h2 class="section-title">Caballos seleccionados</h2>
+      <ion-badge class="section-badge">{{ caballosSeleccionados.length }}</ion-badge>
+    </div>
+
+    <div class="horses-chips" *ngIf="caballosSeleccionados.length > 0; else noHorses">
+      <div class="horse-chip" *ngFor="let caballo of caballosSeleccionados">
+        <div class="chip-content">
+          <div class="chip-name">
+            {{ caballo.Nombre || ('Caballo #' + caballo.CaballoID) }}
+          </div>
+          <div class="chip-id">ID: {{ caballo.CaballoID }}</div>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #noHorses>
+      <div class="empty-search">
+        <p>No hay caballos seleccionados</p>
+      </div>
+    </ng-template>
+  </div>
+
+  <!-- =========================
+       SECCIÓN: Buscador
+       ========================= -->
+  <div class="section-container">
+    <div class="section-header">
+      <h2 class="section-title">Buscar servicios</h2>
+    </div>
+
+    <div class="search-container">
+      <ion-searchbar
+        [(ngModel)]="searchQuery"
+        (ionInput)="buscarServicios($event)"
+        (ionClear)="limpiarBusqueda()"
+        placeholder="Buscar por tipo de servicio..."
+        [debounce]="500"
+        animated="true"
+        class="custom-searchbar">
+      </ion-searchbar>
+
+      <ion-spinner *ngIf="isSearching" name="crescent" class="search-spinner"></ion-spinner>
+    </div>
+
+    <!-- Resultados de búsqueda -->
+    <div class="search-results" *ngIf="serviciosEncontrados.length > 0">
+      <div class="results-header">
+        <span>{{ serviciosEncontrados.length }} resultado(s)</span>
+      </div>
+
+      <ion-list class="results-list">
+        <ion-item
+          *ngFor="let servicio of serviciosEncontrados; trackBy: trackByServId"
+          [class.item-disabled]="estaAsignado(servicio.ServID)"
+          (click)="agregarServicio(servicio)">
+
+          <ion-label>
+            <h2>{{ servicio.ScType }}</h2>
+            <p>ID: {{ servicio.ServID }} • ${{ servicio.Precio | number:'1.2-2' }}</p>
+          </ion-label>
+
+          <ion-icon
+            slot="end"
+            [name]="estaAsignado(servicio.ServID) ? 'checkmark-circle-outline' : 'add-circle-outline'"
+            [class.icon-added]="estaAsignado(servicio.ServID)">
+          </ion-icon>
+        </ion-item>
+      </ion-list>
+    </div>
+
+    <!-- Estado vacío -->
+    <div class="empty-search"
+         *ngIf="searchQuery.length > 0 && serviciosEncontrados.length === 0 && !isSearching">
+      <ion-icon name="search-outline"></ion-icon>
+      <p>No se encontraron servicios</p>
+    </div>
+  </div>
+
+  <!-- =========================
+       SECCIÓN: Servicios a asignar
+       ========================= -->
+  <div class="section-container" *ngIf="serviciosAsignados.length > 0">
+    <div class="section-header">
+      <h2 class="section-title">Servicios a asignar</h2>
+      <ion-badge class="section-badge badge-accent">{{ serviciosAsignados.length }}</ion-badge>
+    </div>
+
+    <ion-list class="assigned-list">
+      <ion-item *ngFor="let servicio of serviciosAsignados; let i = index; trackBy: trackByTempId">
+        <ion-label>
+          <h2>{{ servicio.ScType }}</h2>
+          <p>ID: {{ servicio.ServID }} • ${{ servicio.Precio | number:'1.2-2' }}</p>
+        </ion-label>
+
+        <ion-button
+          slot="end"
+          fill="clear"
+          color="danger"
+          (click)="eliminarServicio(i)">
+          <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+        </ion-button>
+      </ion-item>
+    </ion-list>
+
+    <!-- 💰 RESUMEN DE COSTOS -->
+    <div class="cost-summary">
+      <div class="summary-row">
+        <span class="summary-label">Subtotal ({{ serviciosAsignados.length }} servicio(s)):</span>
+        <span class="summary-value">{{ formatearMoneda(totalServicios) }}</span>
+      </div>
+
+      <div class="summary-row multiplier-row">
+        <span class="summary-label">× {{ caballosSeleccionados.length }} caballo(s)</span>
+        <span class="summary-value"></span>
+      </div>
+
+      <div class="summary-row total-row">
+        <span class="summary-label">Total:</span>
+        <span class="summary-value total-value">{{ formatearMoneda(costoTotal) }}</span>
+      </div>
+    </div>
+  </div>
+</ion-content>
+
+<!-- Footer fuera del content -->
+<ion-footer *ngIf="serviciosAsignados.length > 0">
+  <ion-toolbar>
+    <ion-button
+      expand="block"
+      class="save-button"
+      [disabled]="isSaving"
+      (click)="guardarAsignacion()">
+      <ion-spinner *ngIf="isSaving" name="crescent" class="ion-margin-end"></ion-spinner>
+      <ion-icon *ngIf="!isSaving" slot="start" name="checkmark-circle-outline"></ion-icon>
+      <span *ngIf="!isSaving">Guardar {{ formatearMoneda(costoTotal) }}</span>
+      <span *ngIf="isSaving">Guardando...</span>
+    </ion-button>
+  </ion-toolbar>
+</ion-footer>

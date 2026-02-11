@@ -1,0 +1,504 @@
+// ============================================
+// 🎨 VARIABLES DE DISEÑO
+// ============================================
+$bg-dark: #000000;
+$bg-card: #1a1a1a;
+$bg-item: #0f0f0f;
+$border-color: #2a2a2a;
+$text-primary: #ffffff;
+$text-secondary: #888888;
+$text-tertiary: #555555;
+$accent-blue: #4A90E2;
+$accent-purple: #7B68EE;
+
+// ============================================
+// 📱 HEADER MODERNO
+// ============================================
+ion-header {
+  ion-toolbar {
+    --background: linear-gradient(135deg, #{$bg-dark} 0%, #1a1a2e 100%);
+    --color: #{$text-primary};
+    --border-width: 0;
+    --padding-top: 8px;
+    --padding-bottom: 8px;
+    
+    // Título centrado y estilizado
+    ion-title {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    
+    // Botón back mejorado
+    ion-back-button {
+      --color: #{$text-primary};
+      font-weight: 500;
+      
+      &::part(text) {
+        padding-left: 4px;
+      }
+    }
+  }
+}
+
+// ============================================
+// 📄 CONTENIDO PRINCIPAL
+// ============================================
+ion-content {
+  --background: #{$bg-dark};
+}
+
+.content-spacer {
+  height: 16px;
+  background: $bg-dark;
+}
+
+// ============================================
+// 📋 LISTA ESTILO MODERNO
+// ============================================
+ion-list {
+  margin: 0 16px 100px 16px;
+  background: transparent;
+  padding: 0;
+  
+  // Sombra sutil para profundidad
+  filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.4));
+}
+
+// ============================================
+// 🎴 ITEMS CON DISEÑO CARD
+// ============================================
+ion-item {
+  --background: #{$bg-card};
+  --border-color: #{$border-color};
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --inner-padding-end: 16px;
+  --min-height: 72px;
+  --border-width: 1px;
+  --border-style: solid;
+  
+  margin-bottom: 12px;
+  border-radius: 16px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  
+  // Efecto de brillo sutil
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.1) 50%,
+      transparent 100%
+    );
+  }
+  
+  // Hover effect (para web)
+  &:hover {
+    --background: #{lighten($bg-card, 3%)};
+    transform: translateX(4px);
+    box-shadow: 
+      0 8px 24px rgba(0, 0, 0, 0.3),
+      0 0 0 1px rgba(74, 144, 226, 0.2);
+  }
+  
+  // Estado activo/seleccionado
+  &.item-checkbox-checked {
+    --background: linear-gradient(135deg, rgba(74, 144, 226, 0.15) 0%, rgba(123, 104, 238, 0.15) 100%);
+    --border-color: rgba(74, 144, 226, 0.4);
+    
+    ion-label h2 {
+      color: $accent-blue;
+    }
+    
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: linear-gradient(180deg, $accent-blue 0%, $accent-purple 100%);
+    }
+  }
+}
+
+// ============================================
+// ✅ CHECKBOX PERSONALIZADO
+// ============================================
+ion-checkbox {
+  --size: 24px;
+  --border-radius: 8px;
+  --border-width: 2px;
+  --border-color: #{$border-color};
+  --border-color-checked: #{$accent-blue};
+  --background-checked: linear-gradient(135deg, #{$accent-blue} 0%, #{$accent-purple} 100%);
+  --checkmark-color: #{$text-primary};
+  
+  margin-right: 16px;
+  transition: all 0.3s ease;
+  
+  &::part(container) {
+    transition: all 0.3s ease;
+  }
+  
+  &.checkbox-checked {
+    transform: scale(1.1);
+  }
+}
+
+// ============================================
+// 📝 LABELS MEJORADOS
+// ============================================
+ion-label {
+  margin: 8px 0;
+  
+  h2 {
+    font-size: 17px;
+    font-weight: 600;
+    color: $text-primary;
+    margin-bottom: 4px;
+    letter-spacing: 0.3px;
+    transition: color 0.3s ease;
+  }
+  
+  p {
+    font-size: 13px;
+    font-weight: 400;
+    color: $text-tertiary;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+}
+
+// ============================================
+// 🔚 ICONOS DE NAVEGACIÓN
+// ============================================
+ion-icon[slot="end"] {
+  color: $text-secondary;
+  font-size: 20px;
+  opacity: 0.6;
+  transition: all 0.3s ease;
+  
+  ion-item:hover & {
+    opacity: 1;
+    transform: translateX(4px);
+    color: $accent-blue;
+  }
+}
+
+// ============================================
+// 📍 FOOTER FIJO CON BOTÓN
+// ============================================
+ion-footer {
+  ion-toolbar {
+    --background: linear-gradient(180deg, transparent 0%, #{$bg-dark} 20%);
+    --border-width: 0;
+    --padding-top: 8px;
+    --padding-bottom: 8px;
+    
+    // Efecto de desvanecimiento superior
+    &::before {
+      content: '';
+      position: absolute;
+      top: -30px;
+      left: 0;
+      right: 0;
+      height: 30px;
+      background: linear-gradient(180deg, transparent 0%, #{$bg-dark} 100%);
+      pointer-events: none;
+    }
+  }
+  
+  ion-button {
+    --background: linear-gradient(135deg, #{$accent-blue} 0%, #{$accent-purple} 100%);
+    --background-hover: linear-gradient(135deg, #{lighten($accent-blue, 5%)} 0%, #{lighten($accent-purple, 5%)} 100%);
+    --background-activated: linear-gradient(135deg, #{darken($accent-blue, 5%)} 0%, #{darken($accent-purple, 5%)} 100%);
+    --border-radius: 16px;
+    --box-shadow: 0 8px 24px rgba(74, 144, 226, 0.4);
+    
+    margin: 12px 16px;
+    height: 54px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      transform: translateY(-2px);
+      --box-shadow: 0 12px 32px rgba(74, 144, 226, 0.5);
+    }
+    
+    &:active {
+      transform: translateY(0);
+    }
+    
+    // Animación del contador
+    &::part(native) {
+      position: relative;
+      overflow: visible;
+    }
+  }
+}
+
+// ============================================
+// 🎭 ANIMACIONES Y ESTADOS
+// ============================================
+
+// Animación de entrada para items
+@keyframes slideInItem {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+ion-item {
+  animation: slideInItem 0.4s ease-out backwards;
+  
+  @for $i from 1 through 10 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{$i * 0.05}s;
+    }
+  }
+}
+
+// Estado de loading para el botón
+.button-loading {
+  opacity: 0.7;
+  pointer-events: none;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 20px;
+    width: 20px;
+    height: 20px;
+    margin-top: -10px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+  }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// ============================================
+// 📱 RESPONSIVE DESIGN
+// ============================================
+@media (max-width: 576px) {
+  ion-list {
+    margin: 0 12px 100px 12px;
+  }
+  
+  ion-item {
+    --min-height: 68px;
+    margin-bottom: 10px;
+    border-radius: 14px;
+  }
+  
+  ion-label h2 {
+    font-size: 16px;
+  }
+  
+  ion-footer ion-button {
+    height: 50px;
+    font-size: 15px;
+  }
+}
+
+// ============================================
+// 🌙 ESTADOS ESPECIALES
+// ============================================
+
+// Item deshabilitado
+ion-item.item-disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+// Badge de contador en el botón
+.button-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+  color: white;
+  border-radius: 12px;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(238, 90, 111, 0.4);
+}
+
+// Estado vacío
+.empty-state {
+  text-align: center;
+  padding: 60px 40px;
+  
+  ion-icon {
+    font-size: 64px;
+    color: $text-tertiary;
+    margin-bottom: 16px;
+  }
+  
+  h3 {
+    color: $text-secondary;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  
+  p {
+    color: $text-tertiary;
+    font-size: 14px;
+  }
+}
+.clientes-caballos-content {
+  --background: #0b0f18;
+}
+
+/* Contenedor fijo superior */
+.sticky-account {
+  padding: 12px 12px 10px 12px;
+  width: 100%;
+  z-index: 10;
+}
+
+/* Reservar espacio en el scroll para que no se tape la lista */
+.sticky-spacer {
+  height: 190px; /* Ajusta según lo alto del card + botón */
+}
+
+/* Card contable */
+.account-card {
+  border-radius: 16px;
+  padding: 14px 14px 12px 14px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.account-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.account-card__title {
+  font-weight: 700;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.account-card__chip {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(99, 102, 241, 0.25);
+  border: 1px solid rgba(99, 102, 241, 0.35);
+}
+
+.account-card__amount {
+  margin-top: 10px;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.account-card__meta {
+  margin-top: 6px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.65);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  .dot {
+    opacity: 0.5;
+  }
+}
+
+/* Botón Abonar */
+.btn-abonar {
+  margin-top: 10px;
+  --border-radius: 14px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+}
+
+/* Listado */
+ion-list {
+  background: transparent;
+  padding-top: 6px;
+}
+
+ion-item {
+  --background: rgba(255, 255, 255, 0.05);
+  --border-color: rgba(255, 255, 255, 0.06);
+  margin: 10px 12px;
+  border-radius: 16px;
+}
+
+.caballo-title {
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.caballo-meta {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.55);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 2px;
+}
+
+.caballo-inactivo {
+  color: #ff5a5a;
+  font-weight: 800;
+}
+.account-card__amount {
+  margin-top: 10px;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  transition: color 0.25s ease;
+}
+
+/* 🔴 Deuda */
+.saldo-positivo {
+  color: #ef4444; // rojo elegante (tailwind red-500)
+}
+
+/* 🟢 Saldo a favor */
+.saldo-negativo {
+  color: #22c55e; // verde elegante (tailwind green-500)
+}
+
+/* ⚪ En cero */
+.saldo-cero {
+  color: rgba(255, 255, 255, 0.85);
+}

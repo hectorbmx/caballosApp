@@ -1,0 +1,53 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button fill="clear" (click)="cerrar()">
+        <ion-icon slot="icon-only" name="close-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Abonar</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <div class="mini-card" *ngIf="clienteNombre || deudaActual !== null">
+    <div class="mini-card__title" *ngIf="clienteNombre">{{ clienteNombre }}</div>
+    <div class="mini-card__meta" *ngIf="deudaActual !== null">
+      Deuda actual: <strong>$ {{ deudaActual | number:'1.2-2' }}</strong>
+    </div>
+  </div>
+
+  <ion-item class="field" lines="none">
+    <ion-label position="stacked">Cantidad</ion-label>
+    <ion-input
+      #cantidadInput
+      autofocus
+      type="number"
+      inputmode="decimal"
+      enterkeyhint="done"
+      placeholder="Ej. 5500"
+      [(ngModel)]="cantidad">
+    </ion-input>
+  </ion-item>
+
+  <ion-item class="field" lines="none">
+    <ion-label position="stacked">Notas (opcional)</ion-label>
+    <ion-textarea
+      autoGrow="true"
+      placeholder="Pago en efectivo, transferencia, etc."
+      [(ngModel)]="notas">
+    </ion-textarea>
+  </ion-item>
+
+  <div class="actions">
+    <ion-button expand="block" fill="outline" (click)="cerrar()">
+      Cancelar
+    </ion-button>
+
+    <ion-button expand="block" [disabled]="!puedeConfirmar" (click)="confirmar()">
+      Confirmar abono
+    </ion-button>
+  </div>
+
+</ion-content>

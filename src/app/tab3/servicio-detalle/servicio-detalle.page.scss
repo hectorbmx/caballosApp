@@ -1,0 +1,221 @@
+
+:host {
+  --page-bg: #0b0b0d;
+  --toolbar-bg: #0f0f12;
+
+  --card-bg: #151518;
+  --card-bg-2: #1c1c20;
+
+  --text: #f5f5f7;
+  --muted: rgba(245, 245, 247, 0.65);
+
+  --radius-card: 16px;
+  --radius-inner: 14px;
+
+  --border-soft: rgba(255, 255, 255, 0.06);
+  --border-soft-2: rgba(255, 255, 255, 0.05);
+
+  --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+/* Header / Toolbar */
+ion-header,
+ion-toolbar {
+  --background: var(--toolbar-bg) !important;
+  --color: var(--text) !important;
+}
+
+ion-title {
+  color: var(--text) !important;
+}
+
+/* Content */
+.servicio-detalle-content {
+  --background: var(--page-bg) !important;
+  /* En algunos Android ayuda a forzar esto también */
+  --ion-background-color: var(--page-bg) !important;
+
+  color: var(--text);
+  padding: 14px 12px;
+}
+
+/* Loading */
+.loading-wrap {
+  height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  opacity: 0.95;
+}
+
+.loading-text {
+  font-size: 13px;
+  color: var(--muted) !important;
+}
+
+/* Card base */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius-card);
+  padding: 14px;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 12px;
+
+  /* Clave para que en Android no se “aplaste” todo a negro */
+  border: 1px solid var(--border-soft);
+}
+
+/* Card header */
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: var(--text) !important;
+}
+
+.card-title {
+  font-size: 13px;
+  font-weight: 700;
+  opacity: 0.85;
+  margin-bottom: 10px;
+  color: var(--text) !important;
+}
+
+/* Grid servicio (ID/Precio) */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.kv .k {
+  font-size: 11px;
+  color: var(--muted) !important;
+}
+
+.kv .v {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text) !important;
+}
+
+/* Badges */
+.badge-activo {
+  --background: rgba(34, 197, 94, 0.18);
+  --color: #22c55e;
+}
+
+.badge-inactivo {
+  --background: rgba(239, 68, 68, 0.18);
+  --color: #ef4444;
+}
+
+/* Filters */
+.filters-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.select-item {
+  --background: var(--card-bg-2);
+  border-radius: var(--radius-inner);
+  border: 1px solid var(--border-soft-2);
+
+  /* Evita transparencias raras en Android */
+  overflow: hidden;
+}
+
+/* Asegura que el texto dentro del ion-item se vea */
+.select-item ion-label,
+.select-item ion-select {
+  color: var(--text) !important;
+}
+
+.hint {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--muted) !important;
+}
+
+/* Stats */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.stat {
+  background: var(--card-bg-2);
+  border-radius: var(--radius-inner);
+  padding: 12px;
+  border: 1px solid var(--border-soft-2);
+}
+
+.stat-wide {
+  grid-column: 1 / -1;
+}
+
+.stat-label {
+  font-size: 11px;
+  color: var(--muted) !important;
+  margin-bottom: 6px;
+}
+
+.stat-value {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text) !important;
+}
+
+/* Caballo top */
+.top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: var(--card-bg-2);
+  border-radius: var(--radius-inner);
+  padding: 12px;
+  border: 1px solid var(--border-soft-2);
+}
+
+.top-name {
+  font-weight: 700;
+  color: var(--text) !important;
+}
+
+.top-uses {
+  font-size: 12px;
+  color: var(--muted) !important;
+}
+
+.empty {
+  font-size: 13px;
+  color: var(--muted) !important;
+  padding: 10px 2px;
+}
+
+/* Extra: fuerza color de texto dentro de Ionic components en esta página */
+ion-label,
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+div,
+span {
+  color: var(--text);
+}

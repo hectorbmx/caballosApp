@@ -1,0 +1,61 @@
+ion-header,
+ion-toolbar,
+ion-content {
+  --background: #0b0f18 !important;
+  background: #0b0f18 !important;
+}
+
+ion-title {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+ion-item.field {
+  --background: rgba(255, 255, 255, 0.06);
+  --color: rgba(255, 255, 255, 0.92);
+  border-radius: 14px;
+  margin-bottom: 12px;
+}
+
+ion-label {
+  color: rgba(255, 255, 255, 0.75) !important;
+}
+
+ion-input,
+ion-textarea {
+  --color: rgba(255, 255, 255, 0.92);
+}
+
+:host {
+  --background: #0b0f18;
+}
+
+.mini-card {
+  border-radius: 16px;
+  padding: 12px 12px;
+  margin-bottom: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mini-card__title {
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.92);
+  margin-bottom: 4px;
+}
+
+.mini-card__meta {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.field {
+  --background: rgba(255, 255, 255, 0.05);
+  border-radius: 14px;
+  margin-bottom: 12px;
+}
+
+.actions {
+  margin-top: 18px;
+  display: grid;
+  gap: 10px;
+}

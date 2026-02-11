@@ -1,0 +1,72 @@
+<ion-content class="login-content" fullscreen>
+  <div class="login-wrapper">
+
+    <!-- Decorative Background -->
+    <div class="bg-decoration">
+      <div class="circle circle-1"></div>
+      <div class="circle circle-2"></div>
+      <div class="line line-1"></div>
+      <div class="line line-2"></div>
+      <div class="line line-3"></div>
+    </div>
+
+    <!-- Logo Section -->
+    <div class="logo-section">
+      <div class="logo-container">
+        <img src="assets/images/logo.png" alt="Gorozpe Logo" class="logo-image">
+      </div>
+      <h1 class="brand-title">GOROZPE</h1>
+      <p class="brand-subtitle">Equine Sports Med</p>
+    </div>
+
+    <!-- Login Card -->
+    <div class="login-card">
+      <div class="card-header">
+        <h2 class="card-title">Acceso al sistema</h2>
+        <p class="card-subtitle">Ingresa tus credenciales</p>
+      </div>
+
+      <!-- Email Input -->
+      <div class="input-group">
+        <label class="input-label">Email</label>
+        <div class="input-container">
+          <ion-icon name="mail-outline" class="input-icon"></ion-icon>
+          <input
+            [(ngModel)]="email"
+            type="email"
+            autocomplete="email"
+            inputmode="email"
+            placeholder="correo@ejemplo.com"
+            class="modern-input"
+            [disabled]="loading">
+        </div>
+      </div>
+
+      <!-- Password Input -->
+      <div class="input-group">
+        <label class="input-label">Contraseña</label>
+        <div class="input-container">
+          <ion-icon name="lock-closed-outline" class="input-icon"></ion-icon>
+          <input
+            [(ngModel)]="password"
+            type="password"
+            autocomplete="current-password"
+            placeholder="••••••••"
+            class="modern-input"
+            [disabled]="loading">
+        </div>
+      </div>
+
+      <!-- Login Button -->
+      <button
+        class="login-button"
+        [disabled]="loading"
+        (click)="onLogin()">
+        <ion-spinner *ngIf="loading" name="crescent" class="button-spinner"></ion-spinner>
+        <span>{{ loading ? 'Entrando...' : 'Entrar' }}</span>
+      </button>
+
+    </div>
+
+  </div>
+</ion-content>

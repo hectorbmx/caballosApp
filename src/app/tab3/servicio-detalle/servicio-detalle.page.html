@@ -1,0 +1,120 @@
+<ion-header class="header">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/tab3"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Servicio</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="servicio-detalle-content">
+
+  <!-- Loading -->
+  <div class="loading-wrap" *ngIf="isLoading">
+    <ion-spinner name="crescent"></ion-spinner>
+    <div class="loading-text">Cargando detalle...</div>
+  </div>
+
+  <!-- Content -->
+  <div *ngIf="!isLoading && detalle">
+
+    <!-- Card: Servicio -->
+    <div class="card servicio-card">
+      <div class="card-header">
+        <div class="title">
+          {{ detalle.servicio?.ScType || ('Servicio #' + detalle.servicio?.ServID) }}
+        </div>
+
+        <ion-badge
+          [class.badge-activo]="detalle.servicio?.estatus === 1"
+          [class.badge-inactivo]="detalle.servicio?.estatus === 2"
+        >
+          {{ detalle.servicio?.estatus === 1 ? 'Activo' : 'Inactivo' }}
+        </ion-badge>
+      </div>
+
+      <div class="card-body grid-2">
+        <div class="kv">
+          <div class="k">ID</div>
+          <div class="v">{{ detalle.servicio?.ServID }}</div>
+        </div>
+
+        <div class="kv">
+          <div class="k">Precio</div>
+          <div class="v">{{ detalle.servicio?.Precio | currency:'MXN':'symbol':'1.2-2' }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card: Filtros -->
+    <div class="card filtros-card">
+      <div class="card-title">Periodo</div>
+
+      <div class="filters-row">
+        <ion-item class="select-item" lines="none">
+          <ion-label>Año</ion-label>
+          <ion-select interface="action-sheet" [(ngModel)]="year" (ionChange)="cargarDetalle()">
+            <ion-select-option *ngFor="let y of years" [value]="y">{{ y }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-item class="select-item" lines="none">
+          <ion-label>Mes</ion-label>
+          <ion-select interface="action-sheet" [(ngModel)]="month" (ionChange)="cargarDetalle()">
+            <ion-select-option *ngFor="let m of months" [value]="m.value">{{ m.label }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </div>
+
+      <div class="hint">
+        Mostrando estadísticas para {{ year }} · {{ monthLabel }}
+      </div>
+    </div>
+
+    <!-- Card: Stats -->
+    <div class="card stats-card">
+      <div class="card-title">Estadísticas</div>
+
+      <div class="stats-grid">
+
+        <div class="stat">
+          <div class="stat-label">Usos en el año</div>
+          <div class="stat-value">{{ detalle.stats?.usos_anio_actual ?? 0 }}</div>
+        </div>
+
+        <div class="stat">
+          <div class="stat-label">Usos en el mes</div>
+          <div class="stat-value">{{ detalle.stats?.usos_mes_actual ?? 0 }}</div>
+        </div>
+
+        <div class="stat stat-wide">
+          <div class="stat-label">Última vez usado</div>
+          <div class="stat-value">
+            {{ detalle.stats?.ultima_vez_usado ? (detalle.stats?.ultima_vez_usado | date:'dd MMM yyyy') : '—' }}
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Card: Caballo top -->
+    <div class="card top-card">
+      <div class="card-title">Caballo que más lo usa</div>
+
+      <div *ngIf="detalle.stats?.caballo_top; else noTop" class="top-row">
+        <div class="top-name">
+          {{ detalle.stats.caballo_top.caballo_nombre || ('Caballo #' + detalle.stats.caballo_top.caballo_id) }}
+        </div>
+        <div class="top-uses">
+          {{ detalle.stats.caballo_top.usos }} usos
+        </div>
+      </div>
+
+      <ng-template #noTop>
+        <div class="empty">Sin registros para el periodo seleccionado.</div>
+      </ng-template>
+    </div>
+
+  </div>
+
+</ion-content>

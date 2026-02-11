@@ -1,0 +1,148 @@
+<!-- ============================================ -->
+<!-- 📄 caballo-detalle.page.html -->
+<!-- ============================================ -->
+
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/tab2"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ caballo?.Nombre || ('Caballo #' + caballoId) }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="content-spacer"></div>
+
+  <!-- SECCIÓN: Información del caballo -->
+  <div class="section-container" *ngIf="caballo">
+    <ion-card class="info-card">
+      <ion-card-header>
+        <div class="card-header-content">
+          <ion-icon name="paw-outline" class="header-icon"></ion-icon>
+          <div>
+            <ion-card-title>{{ caballo.Nombre || ('Caballo #' + caballo.CaballoID) }}</ion-card-title>
+            <ion-card-subtitle>ID: {{ caballo.CaballoID }}</ion-card-subtitle>
+          </div>
+        </div>
+      </ion-card-header>
+
+      <ion-card-content>
+        <div class="info-grid">
+          <div class="info-item" *ngIf="caballo.Raza">
+            <span class="info-label">Raza</span>
+            <span class="info-value">{{ caballo.Raza }}</span>
+          </div>
+          
+          <div class="info-item" *ngIf="caballo.Color">
+            <span class="info-label">Color</span>
+            <span class="info-value">{{ caballo.Color }}</span>
+          </div>
+          
+          <div class="info-item" *ngIf="caballo.Sexo">
+            <span class="info-label">Sexo</span>
+            <span class="info-value">{{ caballo.Sexo }}</span>
+          </div>
+          
+          <div class="info-item" *ngIf="caballo.FNacimiento">
+            <span class="info-label">Nacimiento</span>
+            <span class="info-value">{{ formatearFecha(caballo.FNacimiento) }}</span>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- SECCIÓN: Resumen de servicios -->
+  <div class="section-container">
+    <div class="section-header">
+      <h2 class="section-title">Historial de servicios</h2>
+      <ion-badge class="section-badge">{{ totalServicios }}</ion-badge>
+    </div>
+
+    <!-- Totales -->
+    <div class="summary-card" *ngIf="servicios.length > 0">
+      <div class="summary-row">
+        <span class="summary-label">
+          <ion-icon name="medkit-outline"></ion-icon>
+          Total de servicios
+        </span>
+        <span class="summary-value">{{ totalServicios }}</span>
+      </div>
+      <div class="summary-row total-row">
+        <span class="summary-label">
+          <ion-icon name="cash-outline"></ion-icon>
+          Costo total
+        </span>
+        <span class="summary-value total-value">{{ formatearMoneda(costoTotal) }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN: Lista de servicios -->
+  <div class="section-container">
+    <!-- Loading -->
+    <div class="loading-container" *ngIf="isLoading">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>Cargando historial...</p>
+    </div>
+
+    <!-- Lista -->
+    <ion-list class="servicios-list" *ngIf="!isLoading && servicios.length > 0">
+      <ion-item *ngFor="let servicio of servicios; trackBy: trackByRealizadoId">
+        <div class="servicio-content">
+          <!-- Header -->
+          <div class="servicio-header">
+            <div class="servicio-info">
+              <ion-icon name="medkit-outline" class="servicio-icon"></ion-icon>
+              <div>
+                <h3 class="servicio-nombre">{{ servicio.servicio_nombre }}</h3>
+                <p class="servicio-fecha">
+                  <ion-icon name="calendar-outline"></ion-icon>
+                  {{ formatearFecha(servicio.fecha_servicio) }} Fecha del servicio
+                </p>
+              </div>
+            </div>
+            <div class="servicio-costo">
+              {{ formatearMoneda(servicio.costo) }}
+            </div>
+          </div>
+
+          <!-- Detalles adicionales -->
+          <div class="servicio-details" *ngIf="servicio.cantidad || servicio.notas">
+            <div class="detail-item" *ngIf="servicio.cantidad && servicio.cantidad !== 1">
+              <span class="detail-label">Cantidad:</span>
+              <span class="detail-value">{{ servicio.cantidad }}</span>
+            </div>
+            
+            <div class="detail-item full-width" *ngIf="servicio.notas">
+              <span class="detail-label">
+                <ion-icon name="document-text-outline"></ion-icon>
+                Notas:
+              </span>
+              <span class="detail-value">{{ servicio.notas }}</span>
+            </div>
+          </div>
+
+          <!-- Footer -->
+          <div class="servicio-footer">
+            <span class="footer-text">ID: {{ servicio.realizado_id }}</span>
+            <span class="footer-text">
+              Registrado: {{ formatearFecha(servicio.fecha_registro) }}
+            </span>
+          </div>
+        </div>
+      </ion-item>
+    </ion-list>
+
+    <!-- Estado vacío -->
+    <div class="empty-state" *ngIf="!isLoading && servicios.length === 0">
+      <ion-icon name="medkit-outline"></ion-icon>
+      <h3>Sin historial de servicios</h3>
+      <p>Este caballo no tiene servicios registrados aún</p>
+    </div>
+  </div>
+
+  <!-- Espaciado final -->
+  <div style="height: 40px;"></div>
+</ion-content>

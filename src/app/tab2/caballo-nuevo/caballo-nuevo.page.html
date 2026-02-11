@@ -1,0 +1,179 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Nuevo caballo</ion-title>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/tab2"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+<!-- ===== Sección Cliente ===== -->
+<div class="section">
+  <div class="section-kicker">DUEÑO DEL CABALLO</div>
+  
+
+  <ion-searchbar
+    class="gs-search"
+    [(ngModel)]="searchText"
+    (ionInput)="onSearch($event)"
+    (ionClear)="onClearSearch()"
+    placeholder="Buscar cliente por nombre..."
+    showClearButton="focus"
+  ></ion-searchbar>
+
+  <!-- Resultado seleccionado -->
+  <div class="gs-selected-card" *ngIf="clienteSeleccionado">
+    <div class="gs-avatar">
+      {{ (clienteSeleccionado.Nombre?.charAt(0) || 'C') }}{{ (clienteSeleccionado.AP?.charAt(0) || '') }}
+    </div>
+
+    <div class="gs-selected-info">
+      <div class="gs-selected-name">
+        {{ clienteSeleccionado.Nombre }} {{ clienteSeleccionado.AP || '' }}
+      </div>
+      <div class="gs-selected-sub">Cliente seleccionado</div>
+    </div>
+ <!-- Botón limpiar -->
+  <ion-icon
+    name="close-circle"
+    class="gs-clear"
+    (click)="limpiarCliente()">
+  </ion-icon>
+    <ion-icon class="gs-check" name="checkmark-circle"></ion-icon>
+  </div>
+
+  <!-- Lista resultados -->
+  <ion-list class="gs-results" *ngIf="clientes?.length">
+    <ion-item button *ngFor="let c of clientes" (click)="seleccionarCliente(c)">
+      <ion-label>
+        <h2>{{ c.Nombre }} {{ c.AP || '' }}</h2>
+        <p>ID: {{ c.ClienteID }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+</div>
+
+<!-- ===== Sección Datos ===== -->
+<div class="section">
+  <div class="section-kicker">INFORMACIÓN GENERAL</div>
+  
+
+  <ion-card class="gs-card">
+    <ion-card-content>
+
+      <div class="gs-field">
+        <div class="gs-label">NOMBRE</div>
+        <ion-input
+          class="gs-input"
+          name="Nombre"
+          [(ngModel)]="form.Nombre"
+          placeholder="Escribe el nombre"
+        ></ion-input>
+      </div>
+
+      <div class="gs-field">
+        <div class="gs-label">FECHA DE NACIMIENTO</div>
+
+        <div class="gs-date-row">
+          <ion-datetime-button class="gs-date-pill" datetime="fnac"></ion-datetime-button>
+          <ion-icon class="gs-date-icon" name="calendar-outline"></ion-icon>
+        </div>
+
+        <ion-modal [keepContentsMounted]="true">
+          <ng-template>
+            <ion-datetime
+              id="fnac"
+              name="FNacimiento"
+              presentation="date"
+              [(ngModel)]="form.FNacimiento"
+            ></ion-datetime>
+          </ng-template>
+        </ion-modal>
+      </div>
+
+      <div class="gs-field">
+        <div class="gs-label">COLOR / CAPA</div>
+        <ion-input
+          class="gs-input"
+          name="Color"
+          [(ngModel)]="form.Color"
+          placeholder="Ej: Alazán, Bayo..."
+        ></ion-input>
+      </div>
+
+      <div class="gs-field">
+        <div class="gs-label">SEXO</div>
+        <ion-select
+          class="gs-select"
+          name="Sexo"
+          [(ngModel)]="form.Sexo"
+          placeholder="Selecciona"
+        >
+          <ion-select-option value="Macho">Macho</ion-select-option>
+          <ion-select-option value="Hembra">Hembra</ion-select-option>
+        </ion-select>
+      </div>
+
+      <div class="gs-field">
+        <div class="gs-label">RAZA</div>
+        <ion-input
+          class="gs-input"
+          name="Raza"
+          [(ngModel)]="form.Raza"
+          placeholder="Ej: Cuarto de Milla..."
+        ></ion-input>
+      </div>
+
+      <div class="gs-field">
+        <div class="gs-label">MICROCHIP</div>
+        <ion-input
+          class="gs-input"
+          name="Microchip"
+          type="number"
+          [(ngModel)]="form.Microchip"
+          placeholder="Opcional"
+        ></ion-input>
+      </div>
+
+      <div class="gs-field">
+  <div class="gs-label">FOTO / CHIP ID</div>
+
+  <div class="gs-upload" (click)="seleccionarImagen()">
+    <ion-icon name="camera-outline"></ion-icon>
+    <input
+  type="file"
+  accept="image/*"
+  hidden
+  #fileInput
+  (change)="onFileSelected($event)"
+/>
+    <div class="gs-upload-text">
+      {{ imagenPreview ? 'Cambiar imagen' : 'Subir identificación o chip' }}
+    </div>
+  </div>
+
+  <!-- Preview -->
+  <img *ngIf="imagenPreview" [src]="imagenPreview" class="gs-preview" />
+</div>
+
+
+    </ion-card-content>
+  </ion-card>
+</div>
+
+<!-- Footer botón -->
+<ion-footer class="gs-footer">
+  <ion-toolbar>
+    <ion-button
+      class="gs-save"
+      expand="block"
+      [disabled]="!clienteSeleccionado"
+      (click)="guardarCaballo()"
+    >
+      Guardar caballo
+      <ion-icon slot="end" name="save-outline"></ion-icon>
+    </ion-button>
+  </ion-toolbar>
+</ion-footer>

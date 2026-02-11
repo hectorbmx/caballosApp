@@ -1,0 +1,378 @@
+ion-content {
+  --background: #0a0e1a;
+}
+
+ion-header ion-toolbar {
+  --background: #0a0e1a;
+  --color: #ffffff;
+}
+
+ion-title {
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: -0.5px;
+}
+
+/* ============================================ */
+/* SEARCH SECTION */
+/* ============================================ */
+.search-section {
+  padding: 16px 16px 12px;
+  background: #0a0e1a;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.modern-searchbar {
+  --background: rgba(30, 41, 59, 0.6);
+  --border-radius: 14px;
+  --box-shadow: none;
+  --color: #ffffff;
+  --placeholder-color: #64748b;
+  --icon-color: #64748b;
+  --clear-button-color: #64748b;
+  padding: 0;
+  margin: 0;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(71, 85, 105, 0.3);
+}
+
+.modern-searchbar::part(native) {
+  padding-inline-start: 16px;
+  padding-inline-end: 16px;
+}
+
+.results-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 4px 0;
+  font-size: 13px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.results-info ion-icon {
+  font-size: 16px;
+}
+
+/* Stats Compact */
+.stats-compact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 4px 0;
+  font-size: 11px;
+  color: #64748b;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.stat-text {
+  text-transform: uppercase;
+}
+
+/* ============================================ */
+/* CLIENTES CONTAINER */
+/* ============================================ */
+.clientes-container {
+  padding: 0 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ============================================ */
+/* CLIENTE CARD */
+/* ============================================ */
+.cliente-card {
+  background: rgba(30, 41, 59, 0.4);
+  border: 1px solid rgba(71, 85, 105, 0.2);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(10px);
+}
+
+.cliente-card:active {
+  transform: scale(0.98);
+  background: rgba(30, 41, 59, 0.6);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+/* ============================================ */
+/* CLIENTE AVATAR */
+/* ============================================ */
+.cliente-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+}
+
+.cliente-avatar span {
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+  text-transform: uppercase;
+}
+
+/* Variaciones de color para avatares */
+.cliente-card:nth-child(3n+1) .cliente-avatar {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+}
+
+.cliente-card:nth-child(3n+2) .cliente-avatar {
+  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.2);
+}
+
+.cliente-card:nth-child(3n+3) .cliente-avatar {
+  background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+  box-shadow: 0 4px 12px rgba(6, 182, 212, 0.2);
+}
+
+/* ============================================ */
+/* CLIENTE INFO */
+/* ============================================ */
+.cliente-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cliente-nombre {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cliente-correo {
+  font-size: 13px;
+  color: #64748b;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cliente-correo ion-icon {
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+/* ============================================ */
+/* CHEVRON ICON */
+/* ============================================ */
+.chevron-icon {
+  font-size: 20px;
+  color: #475569;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.cliente-card:active .chevron-icon {
+  transform: translateX(3px);
+  color: #64748b;
+}
+
+/* ============================================ */
+/* EMPTY STATE */
+/* ============================================ */
+.empty-state {
+  padding: 80px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.empty-icon {
+  width: 80px;
+  height: 80px;
+  background: rgba(100, 116, 139, 0.1);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  border: 1px solid rgba(100, 116, 139, 0.2);
+}
+
+.empty-icon ion-icon {
+  font-size: 40px;
+  color: #64748b;
+}
+
+.empty-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 8px;
+}
+
+.empty-text {
+  font-size: 14px;
+  color: #64748b;
+  margin: 0;
+  max-width: 280px;
+}
+
+/* ============================================ */
+/* INFINITE SCROLL */
+/* ============================================ */
+ion-infinite-scroll-content {
+  --color: #3b82f6;
+}
+
+/* ============================================ */
+/* UTILITIES */
+/* ============================================ */
+.bottom-spacer {
+  height: 20px;
+}
+
+/* ============================================ */
+/* RESPONSIVE */
+/* ============================================ */
+@media (min-width: 768px) {
+  .clientes-container {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  
+  .search-section {
+    max-width: 600px;
+    margin: 0 auto;
+    width: 100%;
+  }
+}.saldo-badge {
+  min-width: 56px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 6px;
+  letter-spacing: 0.2px;
+}
+
+/* 🔴 Deuda */
+.saldo-deuda {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+}
+
+/* 🟢 A favor */
+.saldo-favor {
+  background: rgba(34, 197, 94, 0.15);
+  color: #22c55e;
+}
+
+/* ⚪ Al corriente */
+.saldo-cero {
+  background: rgba(148, 163, 184, 0.18);
+  color: #cbd5e1;
+}
+/* SLIDDE**/
+/* ============================================ */
+/* ION ITEM SLIDING - SLIDE BEHAVIOR */
+/* ============================================ */
+.servicio-sliding {
+  border-radius: 16px;
+  overflow: hidden;
+  margin: 0;
+}
+
+.cliente-item {
+  --padding-start: 0;
+  --padding-end: 0;
+  --inner-padding-end: 0;
+  --inner-padding-start: 0;
+  --background: transparent;
+  --border-width: 0;
+  --min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/* IMPORTANTE: El card debe ocupar todo el ancho */
+.cliente-card {
+  width: 100%;
+  background: rgba(30, 41, 59, 0.4);
+  border: 1px solid rgba(71, 85, 105, 0.2);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(10px);
+}
+
+/* Quita bordes y ajusta padding de opciones */
+.servicio-sliding ion-item-options {
+  padding: 0;
+  border: none;
+  border-radius: 0 16px 16px 0;
+  overflow: hidden;
+}
+
+/* Opción individual con bordes redondeados */
+.servicio-sliding ion-item-option,
+.servicio-sliding ion-item-option::part(native) {
+  height: 100%;
+  border-top-right-radius: 16px;
+  border-bottom-right-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 16px;
+  min-width: 60px;
+  max-width: 60px;
+}
+
+.servicio-sliding ion-item-option span {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.servicio-sliding ion-item-option ion-icon {
+  font-size: 28px;
+  margin: 0;
+}
+
+/* Color personalizado */
+.servicio-sliding ion-item-option[color="primary"] {
+  --background: rgba(59, 130, 246, 0.9);
+  --color: #ffffff;
+}

@@ -1,0 +1,342 @@
+.login-content {
+  --background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+}
+
+.login-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ============================================ */
+/* DECORATIVE BACKGROUND */
+/* ============================================ */
+.bg-decoration {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.circle {
+  position: absolute;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(147, 51, 234, 0.15) 100%);
+  filter: blur(80px);
+}
+
+.circle-1 {
+  width: 400px;
+  height: 400px;
+  top: -200px;
+  right: -100px;
+  animation: float 20s ease-in-out infinite;
+}
+
+.circle-2 {
+  width: 300px;
+  height: 300px;
+  bottom: -150px;
+  left: -100px;
+  animation: float 15s ease-in-out infinite reverse;
+}
+
+.line {
+  position: absolute;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(59, 130, 246, 0.3) 50%, transparent 100%);
+}
+
+.line-1 {
+  width: 80%;
+  top: 20%;
+  left: -40%;
+  transform: rotate(-15deg);
+  animation: slideRight 25s linear infinite;
+}
+
+.line-2 {
+  width: 60%;
+  top: 50%;
+  right: -30%;
+  transform: rotate(15deg);
+  animation: slideLeft 20s linear infinite;
+}
+
+.line-3 {
+  width: 70%;
+  bottom: 30%;
+  left: -35%;
+  transform: rotate(-20deg);
+  animation: slideRight 30s linear infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-30px); }
+}
+
+@keyframes slideRight {
+  0% { transform: translateX(0) rotate(-15deg); }
+  100% { transform: translateX(100vw) rotate(-15deg); }
+}
+
+@keyframes slideLeft {
+  0% { transform: translateX(0) rotate(15deg); }
+  100% { transform: translateX(-100vw) rotate(15deg); }
+}
+
+/* ============================================ */
+/* LOGO SECTION */
+/* ============================================ */
+.logo-section {
+  text-align: center;
+  margin-bottom: 40px;
+  z-index: 1;
+  animation: fadeInDown 0.8s ease-out;
+}
+
+.logo-container {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 20px;
+  background: rgba(30, 41, 59, 0.6);
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  box-shadow: 
+    0 10px 40px rgba(59, 130, 246, 0.2),
+    0 0 0 1px rgba(59, 130, 246, 0.1);
+}
+
+.logo-image {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+}
+
+.brand-title {
+  font-size: 32px;
+  font-weight: 800;
+  margin: 0 0 8px;
+  background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 2px;
+}
+
+.brand-subtitle {
+  font-size: 14px;
+  color: #94a3b8;
+  margin: 0;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ============================================ */
+/* LOGIN CARD */
+/* ============================================ */
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  background: rgba(30, 41, 59, 0.6);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(71, 85, 105, 0.3);
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(59, 130, 246, 0.1);
+  z-index: 1;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.card-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.card-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #f1f5f9;
+  margin: 0 0 8px;
+  letter-spacing: -0.5px;
+}
+
+.card-subtitle {
+  font-size: 14px;
+  color: #94a3b8;
+  margin: 0;
+}
+
+/* ============================================ */
+/* INPUT GROUPS */
+/* ============================================ */
+.input-group {
+  margin-bottom: 20px;
+}
+
+.input-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #cbd5e1;
+  margin-bottom: 8px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+.input-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-icon {
+  position: absolute;
+  left: 16px;
+  font-size: 20px;
+  color: #64748b;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.modern-input {
+  width: 100%;
+  height: 52px;
+  padding: 0 16px 0 48px;
+  border: 2px solid rgba(71, 85, 105, 0.3);
+  border-radius: 12px;
+  font-size: 15px;
+  color: #f1f5f9;
+  background: rgba(15, 23, 42, 0.4);
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.modern-input::placeholder {
+  color: #64748b;
+}
+
+.modern-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  background: rgba(15, 23, 42, 0.6);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+}
+
+.modern-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ============================================ */
+/* LOGIN BUTTON */
+/* ============================================ */
+.login-button {
+  width: 100%;
+  height: 52px;
+  margin-top: 28px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.3);
+  font-family: inherit;
+}
+
+.login-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(59, 130, 246, 0.4);
+}
+
+.login-button:active {
+  transform: translateY(0);
+}
+
+.login-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.button-spinner {
+  --color: white;
+  width: 20px;
+  height: 20px;
+}
+
+/* ============================================ */
+/* ANIMATIONS */
+/* ============================================ */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================ */
+/* RESPONSIVE */
+/* ============================================ */
+@media (max-width: 480px) {
+  .login-wrapper {
+    padding: 30px 16px;
+  }
+
+  .login-card {
+    padding: 24px;
+  }
+
+  .brand-title {
+    font-size: 28px;
+  }
+
+  .card-title {
+    font-size: 22px;
+  }
+}
+
+@media (min-height: 800px) {
+  .logo-section {
+    margin-bottom: 60px;
+  }
+}
